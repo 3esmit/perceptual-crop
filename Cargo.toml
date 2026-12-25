@@ -1,0 +1,12 @@
+[package]
+name = "perceptual-crop"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "Crop-resistant image hashing in Rust using connected regions and horizontal dHash."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/3esmit/perceptual-crop"
+
+[dependencies]
+perceptual-core = { git = "https://github.com/3esmit/perceptual-core.git", rev = "995938f8dbbf4dccb1b945a9b8704f1573a644f1" }
+perceptual-dhash = { git = "https://github.com/3esmit/perceptual-dhash.git", rev = "849791ea18bd5e98b299e8960a8b2497d35cc755" }
