@@ -4,7 +4,6 @@
 
 use crate::Rgb;
 use perceptual_core::pixels::gray_lanczos;
-use perceptual_dhash as dhash;
 
 const SIDE: usize = 300;
 const STRIDE: usize = SIDE + 2;
