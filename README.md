@@ -4,7 +4,12 @@ Version 0.1.0
 
 Crop-resistant image hashing in Rust using connected regions and horizontal dHash.
 
-[**Benchmark results**](#performance) · **36.66× to 169.37× speedup** over the reference across 10 benchmark cases. Rust used **97.27% to 99.41% less time** per call. All 10 outputs matched their respective references.
+| API | Reference | Median time saved | Speedup range | Rust faster | Exact matches |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `hash` | ImageHash 4.3.2 | **97.99%** | 36.66×–65.34× | 5/5 | 5/5 |
+| `hash_imagehash5` | ImageHash 5.0.3 | **99.14%** | 102.31×–169.37× | 5/5 | 5/5 |
+
+Each case counts equally in the median. [See per-input timings and resource use](#performance).
 
 ## Usage
 
@@ -32,7 +37,7 @@ Use `hash` for ImageHash 4.3.2. For ImageHash 5.0.3 use `hash_imagehash5`, which
 
 ## Performance
 
-Times are medians per call. **Time vs. reference** shows the percentage of time saved or added. **Speedup** is reference time divided by Rust time. Values above 1× favor Rust.
+Times are medians per call. Time saved is the difference between the reference and Rust times divided by the reference time. Speedup is the reference time divided by the Rust time. Values above 1× favor Rust.
 
 ### `hash` vs. ImageHash 4.3.2
 
