@@ -100,6 +100,14 @@ fn segments(mut mask: Vec<u8>) -> Vec<[usize; 4]> {
 }
 
 pub fn hash(image: &Rgb<'_>) -> Result<Vec<String>, &'static str> {
+    hash_regions(image, false)
+}
+
+pub(crate) fn imagehash5(image: &Rgb<'_>) -> Result<Vec<String>, &'static str> {
+    hash_regions(image, true)
+}
+
+fn hash_regions(image: &Rgb<'_>, skip_empty: bool) -> Result<Vec<String>, &'static str> {
     let mut gray = gray_lanczos(image, SIDE, SIDE);
     blur(&mut gray);
     let mut hashes = Vec::new();
@@ -110,8 +118,11 @@ pub fn hash(image: &Rgb<'_>) -> Result<Vec<String>, &'static str> {
         let (x0, x1) = (scale(left, image.width), scale(right, image.width));
         let (y0, y1) = (scale(top, image.height), scale(bottom, image.height));
         if x0 == x1 || y0 == y1 {
-            // Pillow resizes an empty crop of a tiny image to solid black.
-            hashes.push("0000000000000000".to_owned());
+            // 4.3.2 hashes an empty box as black. 5.0.3 skips only
+            // empty boxes, preserving zero hashes from nonempty ones.
+            if !skip_empty {
+                hashes.push("0000000000000000".to_owned());
+            }
         } else if x1 - x0 == image.width && y1 - y0 == image.height {
             hashes.extend(dhash::hash(image)?);
         } else {
@@ -126,6 +137,9 @@ pub fn hash(image: &Rgb<'_>) -> Result<Vec<String>, &'static str> {
                 pixels: &pixels,
             })?);
         }
+    }
+    if hashes.is_empty() {
+        return dhash::hash(image);
     }
     Ok(hashes)
 }
