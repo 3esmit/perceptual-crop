@@ -16,7 +16,7 @@ Each case counts equally in the median. [See per-input timings and resource use]
 Add the library to a Rust project with Cargo.
 
 ```sh
-cargo add --git https://github.com/3esmit/rust-crop.git --branch codex/hash-compatibility-benchmarks crop
+cargo add --git https://github.com/3esmit/rust-crop.git --branch main crop
 ```
 
 ```rust
